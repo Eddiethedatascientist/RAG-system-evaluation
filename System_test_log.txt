@@ -1,0 +1,16 @@
+===== SYSTEM TEST SUMMARY =====
+
+--- API Reliability ---
+Overall success rate: 100.0 %
+Context success rate: 100.0 %
+Chat success rate: 100.0 %
+
+--- Response Speed ---
+Mean latency: 1.16 seconds
+Median latency: 1.013 seconds
+Fastest response: 0.726 seconds
+Slowest response: 2.869 seconds
+
+--- Retrieval Coverage ---
+Successful requests: 40
+Retrieval coverage: 100.0 %

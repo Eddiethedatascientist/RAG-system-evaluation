@@ -1,0 +1,21 @@
+{
+    "total_questions": 16,
+    "metrics": {
+        "context_precision": {
+            "mean": 0.7680555555237731,
+            "evaluated_questions": 16
+        },
+        "context_recall": {
+            "mean": 0.8229166666666666,
+            "evaluated_questions": 16
+        },
+        "faithfulness": {
+            "mean": 0.911904761904762,
+            "evaluated_questions": 14
+        },
+        "answer_relevancy": {
+            "mean": 0.9824926840407431,
+            "evaluated_questions": 16
+        }
+    }
+}

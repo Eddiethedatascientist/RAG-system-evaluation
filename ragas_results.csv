@@ -1,0 +1,17 @@
+﻿id,question,context_precision,context_recall,faithfulness,answer_relevancy
+Q01,How many encoder and decoder layers are used in the original transformer architecture?,0.7499999999625,1.0,1.0,0.9915875176045129
+Q02,Why does the Transformer use scaled dot-product attention instead of unscaled dot-product attention?,0.999999999975,1.0,1.0,0.9959606711991634
+Q03,"How does the ReAct approach combine reasoning and acting in large language models, and what is the purpose of this combination?",0.99999999998,1.0,1.0,0.9832619502019103
+Q04,What are the main limitations of reason-only and act-only approaches compared with ReAct in the HotpotQA example?,0.5888888888692593,1.0,,0.9982669244899681
+Q05,What is the definition of sufficient context in a RAG system?,0.4166666666458333,1.0,1.0,0.9829370134777001
+Q06,How does the paper distinguish sufficient context from entailment?,0.9999999999666667,1.0,1.0,0.997657393519726
+Q07,How accurately did Gemini 1.5 Pro classify sufficient context when used as a one-shot autorater?,0.8333333332916666,0.6666666666666666,1.0,0.9901980116797131
+Q08,Why do the authors propose combining sufficient-context signals with model confidence for selective generation instead of simply making the model abstain whenever context is insufficient?,0.99999999998,1.0,1.0,0.9925466821254662
+Q09,"What are the corpus size, number of queries, and top-k setting used to construct the full LIMIT dataset, and how many relevant documents exist in the 'small' version?",0.0,0.0,0.16666666666666666,0.9528970210156608
+Q10,"What is the 'critical-n' point in the paper's free-embedding experiments, and what does it represent?",0.9999999999666667,1.0,1.0,0.9898992136564355
+Q11,"How do single-vector dense embedding models, multi-vector/sparse models (like GTE-ModernColBERT and BM25), and a long-context reranker (Gemini 2.5 Pro) compare on the LIMIT benchmark, including the synonym variant?",0.999999999975,1.0,,0.9569205257522385
+Q12,"How is the dimension lower bound in Theorem 1 derived using sphere packing, and what loss function and constraint are used in the free-embedding optimization experiments?",0.3333333333,0.0,1.0,0.9764366941833492
+Q13,What are the two main components of the Transformer architecture?,0.9999999999,1.0,1.0,0.980125950235842
+Q14,Why does the Transformer use multi-head attention instead of a single attention function?,0.8666666666377778,1.0,0.8,0.9978207373263096
+Q15,How does ReAct use external actions to improve the reasoning process of language models?,0.99999999998,1.0,1.0,0.9999998115392134
+Q16,What performance improvements did ReAct report on ALFWorld and WebShop compared with the baselines?,0.49999999995,0.5,0.8,0.933366826644681

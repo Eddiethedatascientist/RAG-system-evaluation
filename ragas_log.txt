@@ -1,0 +1,428 @@
+===== INITIALIZING LEHMUS =====
+C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\ragas_evaluation.py:72: DeprecationWarning: Importing embedding_factory from ragas.embeddings is deprecated. Import directly from ragas.embeddings.base or use modern providers: from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  judge_embeddings = embedding_factory(
+LLM initialized.
+Embeddings initialized.
+
+===== RAGAS EVALUATION =====
+Questions loaded: 16
+Questions to evaluate: 16
+
+===== QUESTION 1/16 =====
+
+Question: Q01
+
+Running: context_precision
+Score: 0.75
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9916
+
+===== QUESTION 2/16 =====
+
+Question: Q02
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.996
+
+===== QUESTION 3/16 =====
+
+Question: Q03
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9833
+
+===== QUESTION 4/16 =====
+
+Question: Q04
+
+Running: context_precision
+Score: 0.5889
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+METRIC FAILED:
+Traceback (most recent call last):
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\ragas_evaluation.py", line 201, in evaluate_question
+        )
+
+    ...<3 lines>...
+    print("Score:", round(float(score), 4))
+    ^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\metrics\collections\faithfulness\metric.py", line 125, in ascore
+    verdicts = await self._create_verdicts(statements, context_str)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\metrics\collections\faithfulness\metric.py", line 145, in _create_verdicts
+    result = await self.llm.agenerate(prompt_str, NLIStatementOutput)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\llms\base.py", line 1214, in agenerate
+    result = await self.client.chat.completions.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\client.py", line 897, in create
+    return await self.create_fn(
+           ^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\patch.py", line 472, in new_create_async
+    response = await retry_async_v2(
+               ^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\retry.py", line 548, in retry_async_v2
+    async for attempt in max_retries_instance:
+    ...<123 lines>...
+                raise
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 199, in __anext__
+    do = await self.iter(retry_state=self._retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Eddie\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Eddie\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\retry.py", line 598, in retry_async_v2
+    parsed = handlers.response_parser(
+        response=response,
+    ...<4 lines>...
+        is_async=True,
+    )
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\providers\openai\handlers.py", line 1028, in parse_response
+    return self._parse_json_response(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response, response_model, validation_context, strict, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\providers\openai\handlers.py", line 805, in _parse_json_response
+    raise IncompleteOutputException(last_completion=response)
+instructor.v2.core.errors.IncompleteOutputException: The output is incomplete due to a max_tokens length limit.
+
+
+Running: answer_relevancy
+Score: 0.9983
+
+===== QUESTION 5/16 =====
+
+Question: Q05
+
+Running: context_precision
+Score: 0.4167
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9829
+
+===== QUESTION 6/16 =====
+
+Question: Q06
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9977
+
+===== QUESTION 7/16 =====
+
+Question: Q07
+
+Running: context_precision
+Score: 0.8333
+
+Running: context_recall
+Score: 0.6667
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9902
+
+===== QUESTION 8/16 =====
+
+Question: Q08
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9925
+
+===== QUESTION 9/16 =====
+
+Question: Q09
+
+Running: context_precision
+Score: 0.0
+
+Running: context_recall
+Score: 0.0
+
+Running: faithfulness
+Score: 0.1667
+
+Running: answer_relevancy
+Score: 0.9529
+
+===== QUESTION 10/16 =====
+
+Question: Q10
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9899
+
+===== QUESTION 11/16 =====
+
+Question: Q11
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+METRIC FAILED:
+Traceback (most recent call last):
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\ragas_evaluation.py", line 201, in evaluate_question
+
+
+    ...<3 lines>...
+    print(error_message)
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\metrics\collections\faithfulness\metric.py", line 125, in ascore
+    verdicts = await self._create_verdicts(statements, context_str)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\metrics\collections\faithfulness\metric.py", line 145, in _create_verdicts
+    result = await self.llm.agenerate(prompt_str, NLIStatementOutput)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\ragas\llms\base.py", line 1214, in agenerate
+    result = await self.client.chat.completions.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\client.py", line 897, in create
+    return await self.create_fn(
+           ^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\patch.py", line 472, in new_create_async
+    response = await retry_async_v2(
+               ^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\retry.py", line 548, in retry_async_v2
+    async for attempt in max_retries_instance:
+    ...<123 lines>...
+                raise
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 199, in __anext__
+    do = await self.iter(retry_state=self._retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\tenacity\__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Eddie\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Eddie\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\core\retry.py", line 598, in retry_async_v2
+    parsed = handlers.response_parser(
+        response=response,
+    ...<4 lines>...
+        is_async=True,
+    )
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\providers\openai\handlers.py", line 1028, in parse_response
+    return self._parse_json_response(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response, response_model, validation_context, strict, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\.venv\Lib\site-packages\instructor\v2\providers\openai\handlers.py", line 805, in _parse_json_response
+    raise IncompleteOutputException(last_completion=response)
+instructor.v2.core.errors.IncompleteOutputException: The output is incomplete due to a max_tokens length limit.
+
+
+Running: answer_relevancy
+Score: 0.9569
+
+===== QUESTION 12/16 =====
+
+Question: Q12
+
+Running: context_precision
+Score: 0.3333
+
+Running: context_recall
+Score: 0.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9764
+
+===== QUESTION 13/16 =====
+
+Question: Q13
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 0.9801
+
+===== QUESTION 14/16 =====
+
+Question: Q14
+
+Running: context_precision
+Score: 0.8667
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 0.8
+
+Running: answer_relevancy
+Score: 0.9978
+
+===== QUESTION 15/16 =====
+
+Question: Q15
+
+Running: context_precision
+Score: 1.0
+
+Running: context_recall
+Score: 1.0
+
+Running: faithfulness
+Score: 1.0
+
+Running: answer_relevancy
+Score: 1.0
+
+===== QUESTION 16/16 =====
+
+Question: Q16
+
+Running: context_precision
+Score: 0.5
+
+Running: context_recall
+Score: 0.5
+
+Running: faithfulness
+Score: 0.8
+
+Running: answer_relevancy
+Score: 0.9334
+
+===== SUMMARY =====
+{
+    "total_questions": 16,
+    "metrics": {
+        "context_precision": {
+            "mean": 0.7680555555237731,
+            "evaluated_questions": 16
+        },
+        "context_recall": {
+            "mean": 0.8229166666666666,
+            "evaluated_questions": 16
+        },
+        "faithfulness": {
+            "mean": 0.911904761904762,
+            "evaluated_questions": 14
+        },
+        "answer_relevancy": {
+            "mean": 0.9824926840407431,
+            "evaluated_questions": 16
+        }
+    }
+}
+
+Saved: C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\data\ragas_results.csv
+Saved: C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\data\ragas_summary.json
+Errors recorded in: C:\Users\Eddie\Documents\Oulu documents\The University of Oulu documents\UniOulu_Major Subjects_Year 2\Autumn 2026\AI Engineering\Assignment 2\literature-explorer-evaluation\data\ragas_errors.txt
